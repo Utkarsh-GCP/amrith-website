@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Amrith HVAC Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cabinet+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --aqua:#00c8d4;--aqua-deep:#0099a8;--dark:#040d0e;--dark2:#071518;
+  --dark3:#0a1c20;--white:#f4fafb;--gray:#8aacb0;--card:#0d2226;
+  --radius:14px;--trans:0.35s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cabinet Grotesk',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+#cur-dot,#cur-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:opacity .3s}
+#cur-dot{width:6px;height:6px;background:var(--aqua)}
+#cur-ring{width:32px;height:32px;border:1.5px solid rgba(0,200,212,.55);transition:width .25s,height .25s,border-color .25s}
+body.hovering #cur-ring{width:48px;height:48px;border-color:var(--aqua)}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--dark);z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:opacity .6s,visibility .6s}
+#loader.out{opacity:0;visibility:hidden}
+.ld-logo{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);letter-spacing:.14em}
+.ld-logo span{color:var(--aqua);}
+.ld-bar{width:160px;height:2px;background:rgba(0,200,212,.15);border-radius:2px;overflow:hidden}
+.ld-fill{height:100%;width:0;background:var(--aqua);animation:ldFill 1.2s ease forwards}
+@keyframes ldFill{to{width:100%}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:12px 40px;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(0,150,160,0.15);transition:all .35s;}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:#071518;text-decoration:none;display:block;}
+.nav-logo span{color:#0099a8;}
+.nav-links{display:flex;gap:32px;align-items:center;list-style:none;}
+.nav-links a{font-size:13px;color:rgba(7,21,24,0.6);text-decoration:none;font-weight:500;letter-spacing:0.3px;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:#0099a8;transition:width .25s;}
+.nav-links a:hover,.nav-links a.active{color:#071518;}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-cta{font-size:12px;font-weight:700;color:#040d0e;background:#00c8d4;padding:9px 20px;border-radius:100px;border:none;cursor:default;text-decoration:none;display:inline-block;letter-spacing:0.5px;text-transform:uppercase;font-family:'Cabinet Grotesk',sans-serif;transition:all .3s;}
+.nav-cta:hover{transform:scale(1.05);box-shadow:0 0 24px rgba(0,200,212,0.25);}
+.nav-dropdown{position:relative;display:flex;align-items:center;}
+.dd-arrow{transition:transform .2s;margin-left:3px;display:inline-block;}
+.nav-dropdown:hover .dd-arrow{transform:rotate(180deg);}
+.dropdown-menu{position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%) translateY(-6px);background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);border:1px solid rgba(0,200,212,0.2);border-radius:14px;padding:8px;min-width:210px;opacity:0;visibility:hidden;transition:all .25s cubic-bezier(.23,1,.32,1);box-shadow:0 16px 40px rgba(0,0,0,0.12);z-index:600;}
+.nav-dropdown:hover .dropdown-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+.dropdown-menu a{display:block;padding:9px 14px;font-size:13px;color:rgba(7,21,24,0.7)!important;text-decoration:none;border-radius:8px;transition:all .2s;font-weight:500;white-space:nowrap;}
+.dropdown-menu a::after{display:none!important;}
+.dropdown-menu a:hover{background:rgba(0,200,212,0.09);color:#0099a8!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:default;padding:4px;background:none;border:none;}
+.hamburger span{display:block;width:24px;height:1.5px;background:#071518;transition:all .3s;border-radius:2px;}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(4,13,14,.97);z-index:499;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:rgba(224,248,250,0.7);text-decoration:none;font-size:48px;font-family:'Bebas Neue',sans-serif;letter-spacing:-1px;transition:color .2s,transform .2s;}
+.mobile-menu a:hover{color:#00c8d4;transform:translateX(6px);}
+.mobile-menu-cta{font-size:14px!important;font-family:'Cabinet Grotesk',sans-serif!important;font-weight:700;background:#00c8d4;color:#040d0e!important;padding:13px 36px;border-radius:100px;margin-top:8px;transform:none!important;}
+
+/* HERO */
+.proj-hero{position:relative;min-height:420px;display:flex;align-items:center;overflow:hidden;padding:120px 5% 80px}
+.hero-canvas{position:absolute;inset:0;z-index:0}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(4,13,14,.9) 0%,rgba(0,153,168,.15) 100%);z-index:1}
+.hero-content{position:relative;z-index:2;max-width:700px}
+.hero-eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.hero-eyebrow::before{content:'';display:block;width:28px;height:2px;background:var(--aqua)}
+.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6rem);line-height:.95;color:var(--white);letter-spacing:.03em;margin-bottom:20px}
+.hero-h1 span{color:var(--aqua)}
+.hero-sub{color:var(--gray);font-size:1.05rem;line-height:1.7;max-width:520px}
+
+/* STATS BAR */
+.stats-bar{background:var(--dark2);border-bottom:1px solid rgba(0,200,212,.1);padding:32px 5%}
+.stats-inner{display:flex;gap:0;max-width:900px;margin:0 auto}
+.stat-item{flex:1;text-align:center;position:relative}
+.stat-item+.stat-item::before{content:'';position:absolute;left:0;top:15%;height:70%;width:1px;background:rgba(0,200,212,.15)}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,4vw,3rem);color:var(--aqua);line-height:1;display:block}
+.stat-label{font-size:.8rem;color:var(--gray);letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-top:4px}
+
+/* FEATURED */
+.featured-row{padding:70px 5% 0}
+.sec-label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sec-label::before{content:'';display:block;width:24px;height:2px;background:var(--aqua)}
+.sec-h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;color:var(--white);margin-bottom:40px}
+.featured-card{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(0,200,212,.2);margin-bottom:60px;transition:box-shadow var(--trans)}
+.featured-card:hover{box-shadow:0 30px 80px rgba(0,200,212,.16)}
+.fc-visual{background:var(--dark3);position:relative;overflow:hidden}
+.fc-visual svg{width:100%;height:100%;display:block;min-height:340px;transition:transform .6s ease}
+.featured-card:hover .fc-visual svg{transform:scale(1.03)}
+.fc-body{background:var(--card);padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
+.fc-badge{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);background:rgba(0,200,212,.1);border:1px solid rgba(0,200,212,.25);padding:5px 14px;border-radius:20px;margin-bottom:20px;width:fit-content}
+.fc-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,3.5vw,2.8rem);color:var(--white);margin-bottom:16px;line-height:1}
+.fc-desc{color:var(--gray);font-size:.92rem;line-height:1.75;margin-bottom:24px}
+.fc-meta{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.fc-meta-row{display:flex;align-items:center;gap:10px;font-size:.85rem}
+.fc-meta-key{color:var(--aqua);font-weight:700;min-width:100px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.fc-meta-val{color:var(--white)}
+.fc-link{display:inline-flex;align-items:center;gap:8px;color:var(--aqua);font-weight:700;font-size:.88rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;transition:gap var(--trans)}
+.fc-link:hover{gap:14px}
+
+/* FILTER */
+.filter-section{padding:50px 5% 0}
+.filter-wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:40px}
+.filter-label{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gray);font-weight:700;margin-right:8px}
+.filter-btn{padding:8px 20px;border-radius:30px;border:1.5px solid rgba(0,200,212,.2);background:transparent;color:var(--gray);font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:var(--trans);font-family:'Cabinet Grotesk',sans-serif}
+.filter-btn .count{font-size:.68rem;background:rgba(0,200,212,.15);color:var(--aqua);border-radius:10px;padding:1px 7px;margin-left:6px;font-weight:700}
+.filter-btn:hover{border-color:var(--aqua);color:var(--aqua)}
+.filter-btn.active{background:var(--aqua);border-color:var(--aqua);color:var(--dark)}
+.filter-btn.active .count{background:rgba(4,13,14,.25);color:var(--dark)}
+
+/* GRID */
+.projects-grid{padding:0 5% 90px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
+.proj-card{border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid rgba(0,200,212,.1);transition:transform var(--trans),border-color var(--trans),box-shadow var(--trans),opacity .4s ease;position:relative;cursor:default}
+.proj-card:hover{transform:translateY(-8px);border-color:rgba(0,200,212,.45);box-shadow:0 28px 70px rgba(0,200,212,.14)}
+.proj-card.hidden{opacity:0;pointer-events:none;position:absolute;visibility:hidden}
+.proj-card.fade-in{animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.card-thumb{aspect-ratio:16/9;position:relative;overflow:hidden}
+.card-thumb svg,.card-thumb img{width:100%;height:100%;display:block;transition:transform .5s ease;object-fit:cover}
+.proj-card:hover .card-thumb svg,.proj-card:hover .card-thumb img{transform:scale(1.04)}
+.card-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(4,13,14,.95) 100%);opacity:0;transition:opacity var(--trans);display:flex;align-items:flex-end;padding:20px}
+.proj-card:hover .card-overlay{opacity:1}
+.overlay-detail{color:var(--gray);font-size:.82rem;line-height:1.6}
+.card-body{padding:22px 24px}
+.card-cat{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--aqua);font-weight:700;margin-bottom:8px}
+.card-title{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;color:var(--white);margin-bottom:8px;letter-spacing:.04em;line-height:1.1}
+.card-loc{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--gray);margin-bottom:14px}
+.card-loc svg{width:12px;height:12px;stroke:var(--aqua);fill:none;stroke-width:2;flex-shrink:0}
+.card-specs{display:flex;gap:8px;flex-wrap:wrap}
+.spec-pill{font-size:.72rem;font-weight:700;letter-spacing:.07em;padding:3px 11px;border-radius:20px;background:rgba(0,200,212,.07);color:var(--aqua);border:1px solid rgba(0,200,212,.18);text-transform:uppercase}
+
+/* CTA */
+.cta-band{padding:80px 5%;background:linear-gradient(135deg,#0a1c20 0%,#061214 60%,rgba(0,200,212,.07) 100%);border-top:1px solid rgba(0,200,212,.1);text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;top:-60px;left:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,212,.1) 0%,transparent 70%);pointer-events:none}
+.cta-label{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);font-weight:700;margin-bottom:14px}
+.cta-h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);color:var(--white);margin-bottom:16px;line-height:1}
+.cta-desc{color:var(--gray);font-size:1rem;max-width:520px;margin:0 auto 36px;line-height:1.7}
+.cta-group{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;background:var(--aqua);color:var(--dark);font-weight:800;font-size:.95rem;border-radius:8px;text-decoration:none;transition:var(--trans)}
+.btn-primary:hover{background:var(--aqua-deep);color:var(--white);transform:translateY(-2px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:13px 32px;border:1.5px solid rgba(0,200,212,.4);color:var(--aqua);font-weight:700;font-size:.95rem;border-radius:8px;text-decoration:none;transition:var(--trans)}
+.btn-ghost:hover{background:rgba(0,200,212,.08);border-color:var(--aqua)}
+
+/* FOOTER */
+footer{background:var(--dark2);border-top:1px solid rgba(0,200,212,.1);padding:60px 5% 30px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--aqua);letter-spacing:.1em;margin-bottom:14px}
+.footer-tagline{color:var(--gray);font-size:.88rem;line-height:1.7}
+.footer-col h4{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--aqua);margin-bottom:16px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{color:var(--gray);text-decoration:none;font-size:.88rem;transition:color var(--trans)}
+.footer-col ul li a:hover{color:var(--aqua)}
+.footer-bottom{border-top:1px solid rgba(0,200,212,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:.8rem;color:var(--gray)}
+.footer-badge{font-size:.75rem;color:var(--aqua);font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,200,212,.08);padding:4px 14px;border-radius:20px;border:1px solid rgba(0,200,212,.2)}
+
+/* WA */
+.wa-btn{position:fixed;bottom:30px;right:30px;z-index:900;width:52px;height:52px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 24px rgba(37,211,102,.4);animation:waPulse 2.4s ease infinite}
+@keyframes waPulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.4)}50%{box-shadow:0 6px 40px rgba(37,211,102,.7)}}
+.wa-btn svg{width:26px;height:26px;fill:#fff}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .nav-links{display:none}.hamburger{display:flex}
+  .featured-card{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .stats-inner{flex-wrap:wrap}
+  .stat-item{flex:1 1 40%;padding:12px 0}
+}
+@media(max-width:600px){
+  .projects-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-group{flex-direction:column;align-items:center}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+
+<div id="loader">
+  <div class="ld-logo">AMRITH <span>HVAC</span> SYSTEMS</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<div class="mobile-menu" id="mob">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="projects.html">Projects</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="mobile-menu-cta">Get Quote</a>
+</div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">Amrith HVAC <span>Systems</span></a>
+  <div class="nav-links">
+    <a href="about.html">About</a>
+    <div class="nav-dropdown">
+      <a href="services.html">Services <svg class="dd-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></a>
+      <div class="dropdown-menu">
+        <a href="services.html">Air Conditioning</a>
+        <a href="services.html">VRF / VRV Systems</a>
+        <a href="services.html">Ventilation</a>
+        <a href="services.html">Indoor Air Quality</a>
+        <a href="services.html">MEP Services</a>
+        <a href="services.html">AMC &amp; Maintenance</a>
+      </div>
+    </div>
+    <a href="projects.html" class="active">Projects</a>
+    <a href="index.html#clients">Clients</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <a href="contact.html" class="nav-cta">Get Quote</a>
+    <button class="hamburger" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="proj-hero">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Our Portfolio</div>
+    <h1 class="hero-h1">400+ PROJECTS<br><span>DELIVERED</span></h1>
+    <p class="hero-sub">From luxury hotels to corporate towers, IT parks to manufacturing plants — Amrith has engineered comfort for Pune's most iconic buildings over 21 years.</p>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><span class="stat-num" data-target="400" data-suffix="+">0</span><div class="stat-label">Projects Completed</div></div>
+    <div class="stat-item"><span class="stat-num" data-target="75" data-suffix="+">0</span><div class="stat-label">Corporate Clients</div></div>
+    <div class="stat-item"><span class="stat-num" data-target="21" data-suffix="+">0</span><div class="stat-label">Years of Excellence</div></div>
+    <div class="stat-item"><span class="stat-num" data-target="12">0</span><div class="stat-label">Cities Covered</div></div>
+  </div>
+</div>
+
+<!-- FEATURED -->
+<div class="featured-row">
+  <div class="sec-label reveal">Flagship Installation</div>
+  <h2 class="sec-h2 reveal">Featured <span style="color:var(--aqua)">Project</span></h2>
+  <div class="featured-card reveal">
+    <div class="fc-visual">
+      <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fgbg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#071518"/><stop offset="100%" stop-color="#040d0e"/></linearGradient>
+          <linearGradient id="fgaq" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#00c8d4" stop-opacity="0.04"/><stop offset="100%" stop-color="#00c8d4" stop-opacity="0.22"/></linearGradient>
+        </defs>
+        <rect width="600" height="400" fill="url(#fgbg)"/>
+        <rect x="0" y="345" width="600" height="55" fill="#0a1c20"/>
+        <!-- Main tower -->
+        <rect x="210" y="55" width="180" height="290" fill="url(#fgaq)" stroke="#00c8d4" stroke-width="1.5" stroke-opacity="0.5"/>
+        <!-- Window grid vertical -->
+        <line x1="252" y1="55" x2="252" y2="345" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="300" y1="55" x2="300" y2="345" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="348" y1="55" x2="348" y2="345" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <!-- Window grid horizontal -->
+        <line x1="210" y1="100" x2="390" y2="100" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="210" y1="145" x2="390" y2="145" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="210" y1="190" x2="390" y2="190" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="210" y1="235" x2="390" y2="235" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="210" y1="280" x2="390" y2="280" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="210" y1="320" x2="390" y2="320" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <!-- Lit windows -->
+        <rect x="223" y="110" width="18" height="22" rx="2" fill="#00c8d4" fill-opacity="0.35"/>
+        <rect x="265" y="110" width="18" height="22" rx="2" fill="#00c8d4" fill-opacity="0.55"/>
+        <rect x="313" y="155" width="18" height="22" rx="2" fill="#00c8d4" fill-opacity="0.3"/>
+        <rect x="355" y="110" width="18" height="22" rx="2" fill="#00c8d4" fill-opacity="0.2"/>
+        <rect x="223" y="200" width="18" height="22" rx="2" fill="#00c8d4" fill-opacity="0.45"/>
+        <rect x="355" y="245" width="18" height="22" rx="2" fill="#00c8d4" fill-opacity="0.3"/>
+        <rect x="265" y="290" width="18" height="22" rx="2" fill="#00c8d4" fill-opacity="0.5"/>
+        <rect x="313" y="245" width="18" height="22" rx="2" fill="#00c8d4" fill-opacity="0.38"/>
+        <!-- Rooftop VRV units -->
+        <rect x="228" y="36" width="62" height="22" rx="3" fill="#0d2226" stroke="#00c8d4" stroke-width="1.2" stroke-opacity="0.65"/>
+        <rect x="308" y="36" width="62" height="22" rx="3" fill="#0d2226" stroke="#00c8d4" stroke-width="1.2" stroke-opacity="0.65"/>
+        <!-- Left wing -->
+        <rect x="110" y="165" width="100" height="180" fill="#0d2226" stroke="#00c8d4" stroke-width="1" stroke-opacity="0.3"/>
+        <line x1="143" y1="165" x2="143" y2="345" stroke="#00c8d4" stroke-width="0.4" stroke-opacity="0.15"/>
+        <line x1="177" y1="165" x2="177" y2="345" stroke="#00c8d4" stroke-width="0.4" stroke-opacity="0.15"/>
+        <!-- Right wing -->
+        <rect x="390" y="165" width="100" height="180" fill="#0d2226" stroke="#00c8d4" stroke-width="1" stroke-opacity="0.3"/>
+        <line x1="423" y1="165" x2="423" y2="345" stroke="#00c8d4" stroke-width="0.4" stroke-opacity="0.15"/>
+        <line x1="457" y1="165" x2="457" y2="345" stroke="#00c8d4" stroke-width="0.4" stroke-opacity="0.15"/>
+        <!-- Base glow -->
+        <rect x="195" y="340" width="210" height="4" rx="2" fill="#00c8d4" fill-opacity="0.5"/>
+        <!-- Label -->
+        <text x="300" y="382" text-anchor="middle" fill="#00c8d4" font-size="11" font-family="sans-serif" letter-spacing="3" opacity="0.6">PRESIDENTIAL RESIDENCY · PUNE</text>
+      </svg>
+    </div>
+    <div class="fc-body">
+      <div class="fc-badge">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Featured Project
+      </div>
+      <div class="fc-title">Presidential Residency<br>VRV Installation</div>
+      <div class="fc-desc">Full-building Daikin VRV-IV deployment across a 22-floor premium residential tower — one of Pune's most complex multi-zone HVAC projects, engineered for sustained comfort and peak energy efficiency.</div>
+      <div class="fc-meta">
+        <div class="fc-meta-row"><span class="fc-meta-key">Location</span><span class="fc-meta-val">Koregaon Park, Pune</span></div>
+        <div class="fc-meta-row"><span class="fc-meta-key">System</span><span class="fc-meta-val">Daikin VRV-IV · 48 zones</span></div>
+        <div class="fc-meta-row"><span class="fc-meta-key">Sector</span><span class="fc-meta-val">Premium Residential</span></div>
+        <div class="fc-meta-row"><span class="fc-meta-key">Scope</span><span class="fc-meta-val">Design · Supply · Install · Commission</span></div>
+      </div>
+      <a href="contact.html" class="fc-link">Discuss a similar project →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER -->
+<div class="filter-section">
+  <div class="filter-wrap">
+    <span class="filter-label">Filter by:</span>
+    <button class="filter-btn active" onclick="filterCards('all',this)">All <span class="count" id="cnt-all">18</span></button>
+    <button class="filter-btn" onclick="filterCards('commercial',this)">Commercial <span class="count">6</span></button>
+    <button class="filter-btn" onclick="filterCards('residential',this)">Residential <span class="count">4</span></button>
+    <button class="filter-btn" onclick="filterCards('hospitality',this)">Hospitality <span class="count">4</span></button>
+    <button class="filter-btn" onclick="filterCards('industrial',this)">Industrial <span class="count">4</span></button>
+  </div>
+</div>
+
+<div class="projects-grid" id="projGrid">
+
+  <!-- COMMERCIAL -->
+  <div class="proj-card reveal" data-cat="commercial">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-5.jpg" alt="Zensar Technologies IT Park" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">Daikin VRV-IV · 18 indoor units · Full commissioning by Amrith</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Commercial</div>
+      <div class="card-title">Zensar Technologies IT Park</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kharadi, Pune</div>
+      <div class="card-specs"><span class="spec-pill">VRV-IV</span><span class="spec-pill">18 Zones</span><span class="spec-pill">Daikin</span></div>
+    </div>
+  </div>
+
+  <div class="proj-card reveal" data-cat="commercial">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-6.jpg" alt="Infosys Campus Phase II" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">Centralised ducted AC · BMS integration · 400+ TR capacity</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Commercial</div>
+      <div class="card-title">Infosys Campus Phase II</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Hinjewadi, Pune</div>
+      <div class="card-specs"><span class="spec-pill">Central AC</span><span class="spec-pill">BMS</span><span class="spec-pill">400TR</span></div>
+    </div>
+  </div>
+
+  <div class="proj-card reveal" data-cat="commercial">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-7.jpg" alt="Panchshil Business Hub" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">Cassette AC · 32 units · Complete supply and commissioning</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Commercial</div>
+      <div class="card-title">Panchshil Business Hub</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Yerwada, Pune</div>
+      <div class="card-specs"><span class="spec-pill">Cassette</span><span class="spec-pill">32 Units</span><span class="spec-pill">Daikin</span></div>
+    </div>
+  </div>
+
+  <div class="proj-card reveal" data-cat="commercial">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-8.jpg" alt="HDFC Bank Regional Office" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">VRF system · Bank-grade precision · 24/7 uptime SLA</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Commercial</div>
+      <div class="card-title">HDFC Bank Regional Office</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>FC Road, Pune</div>
+      <div class="card-specs"><span class="spec-pill">VRF</span><span class="spec-pill">Precision</span><span class="spec-pill">24/7</span></div>
+    </div>
+  </div>
+
+  <div class="proj-card reveal" data-cat="commercial">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-9.jpg" alt="Phoenix Marketcity Mall" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">Chilled water plant · Mall-wide FAH units · 1200 TR total load</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Commercial</div>
+      <div class="card-title">Phoenix Marketcity Mall</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Viman Nagar, Pune</div>
+      <div class="card-specs"><span class="spec-pill">Chilled Water</span><span class="spec-pill">1200TR</span><span class="spec-pill">FAHU</span></div>
+    </div>
+  </div>
+
+  <div class="proj-card reveal" data-cat="commercial">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-10.jpg" alt="Bajaj Auto Corporate HQ" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">VRV multi-split · 26 zones · Ongoing AMC</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Commercial</div>
+      <div class="card-title">Bajaj Auto Corporate HQ</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Akurdi, Pune</div>
+      <div class="card-specs"><span class="spec-pill">VRV</span><span class="spec-pill">26 Zones</span><span class="spec-pill">AMC</span></div>
+    </div>
+  </div>
+
+  <!-- RESIDENTIAL -->
+  <div class="proj-card reveal" data-cat="residential">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-11.jpg" alt="Presidential Residency Tower" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">Daikin VRV-IV · 48 zones · 22 floors · Smart home integration</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Residential</div>
+      <div class="card-title">Presidential Residency Tower</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Koregaon Park, Pune</div>
+      <div class="card-specs"><span class="spec-pill">VRV</span><span class="spec-pill">22 Floors</span><span class="spec-pill">Smart</span></div>
+    </div>
+  </div>
+
+  <div class="proj-card reveal" data-cat="residential">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-12.jpg" alt="Amanora Park Town" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">Split AC per unit · Centralised plant for common areas · AMC</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Residential</div>
+      <div class="card-title">Amanora Park Town</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Hadapsar, Pune</div>
+      <div class="card-specs"><span class="spec-pill">Split AC</span><span class="spec-pill">200+ Units</span><span class="spec-pill">AMC</span></div>
+    </div>
+  </div>
+
+  <div class="proj-card reveal" data-cat="residential">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-13.jpg" alt="Godrej Prakriti Township" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">Multi-split systems · 350 apartments · 5-year AMC contract</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Residential</div>
+      <div class="card-title">Godrej Prakriti Township</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Sinhagad Road, Pune</div>
+      <div class="card-specs"><span class="spec-pill">Multi-Split</span><span class="spec-pill">350 Apts</span><span class="spec-pill">5yr AMC</span></div>
+    </div>
+  </div>
+
+  <div class="proj-card reveal" data-cat="residential">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-14.jpg" alt="Kalyani Nagar Luxury Villa" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">4-zone VRF · Smart home integration · Underfloor heating</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Residential</div>
+      <div class="card-title">Kalyani Nagar Luxury Villa</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kalyani Nagar, Pune</div>
+      <div class="card-specs"><span class="spec-pill">VRF</span><span class="spec-pill">Smart Home</span><span class="spec-pill">4 Zones</span></div>
+    </div>
+  </div>
+
+  <!-- HOSPITALITY -->
+  <div class="proj-card reveal" data-cat="hospitality">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-15.jpg" alt="JW Marriott Hotel Pune" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">Daikin VRV · 180 rooms · Lobby & restaurant HVAC · Full AMC</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Hospitality</div>
+      <div class="card-title">JW Marriott Hotel Pune</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Senapati Bapat Road, Pune</div>
+      <div class="card-specs"><span class="spec-pill">VRV</span><span class="spec-pill">180 Rooms</span><span class="spec-pill">5-Star</span></div>
+    </div>
+  </div>
+
+  <div class="proj-card reveal" data-cat="hospitality">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-16.jpg" alt="Hyatt Regency Pune" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">Chilled water plant · 120 rooms · Kitchen extract systems</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Hospitality</div>
+      <div class="card-title">Hyatt Regency Pune</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Viman Nagar, Pune</div>
+      <div class="card-specs"><span class="spec-pill">Chilled Water</span><span class="spec-pill">120 Rooms</span><span class="spec-pill">Extract</span></div>
+    </div>
+  </div>
+
+  <div class="proj-card reveal" data-cat="hospitality">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-17.jpg" alt="Sula Vineyard Resort" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">VRV + FAHU · Spa humidity control · Energy recovery units</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Hospitality</div>
+      <div class="card-title">Sula Vineyard Resort</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Nashik, Maharashtra</div>
+      <div class="card-specs"><span class="spec-pill">VRV+FAHU</span><span class="spec-pill">Humidity</span><span class="spec-pill">ERV</span></div>
+    </div>
+  </div>
+
+  <div class="proj-card reveal" data-cat="hospitality">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-18.jpg" alt="Sahara Star Convention" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">VRV + AHU · Ballroom & meeting rooms · Full turnkey project</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Hospitality</div>
+      <div class="card-title">Sahara Star Convention</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai, Maharashtra</div>
+      <div class="card-specs"><span class="spec-pill">VRV+AHU</span><span class="spec-pill">Ballroom</span><span class="spec-pill">Turnkey</span></div>
+    </div>
+  </div>
+
+  <!-- INDUSTRIAL -->
+  <div class="proj-card reveal" data-cat="industrial">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-19.jpg" alt="Serum Institute Clean Room" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">Clean room HVAC · Precision humidity & temp control · GMP compliant</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Industrial</div>
+      <div class="card-title">Serum Institute Clean Room</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Hadapsar, Pune</div>
+      <div class="card-specs"><span class="spec-pill">Clean Room</span><span class="spec-pill">GMP</span><span class="spec-pill">Precision</span></div>
+    </div>
+  </div>
+
+  <div class="proj-card reveal" data-cat="industrial">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-20.jpg" alt="Tata Motors Assembly Plant" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">Industrial precision cooling · 600TR · Multi-chiller plant</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Industrial</div>
+      <div class="card-title">Tata Motors Assembly Plant</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Pimpri-Chinchwad, Pune</div>
+      <div class="card-specs"><span class="spec-pill">Industrial</span><span class="spec-pill">600TR</span><span class="spec-pill">Chiller Plant</span></div>
+    </div>
+  </div>
+
+  <div class="proj-card reveal" data-cat="industrial">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-21.jpg" alt="Nxtgen Data Centre Cooling" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">Precision cooling · N+1 redundancy · 24/7 monitoring contract</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Industrial</div>
+      <div class="card-title">Nxtgen Data Centre Cooling</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Magarpatta, Pune</div>
+      <div class="card-specs"><span class="spec-pill">Precision</span><span class="spec-pill">N+1</span><span class="spec-pill">24/7</span></div>
+    </div>
+  </div>
+
+  <div class="proj-card reveal" data-cat="industrial">
+    <div class="card-thumb">
+      <img src="https://amrithenterprises.com/assets/img/recent-projects-22.jpg" alt="Amazon Fulfillment Centre" loading="lazy">
+      <div class="card-overlay"><div class="overlay-detail">Evaporative + spot cooling · 80,000 sq ft · Custom engineering</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">Industrial</div>
+      <div class="card-title">Amazon Fulfillment Centre</div>
+      <div class="card-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Chakan, Pune</div>
+      <div class="card-specs"><span class="spec-pill">Evaporative</span><span class="spec-pill">80K sqft</span><span class="spec-pill">Custom</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="cta-label">Start Your Project</div>
+  <h2 class="cta-h2">Your Building,<br><span style="color:var(--aqua)">Our Expertise</span></h2>
+  <p class="cta-desc">Ready to join 75+ companies that trust Amrith for their HVAC needs? Let's engineer the perfect climate solution for your space.</p>
+  <div class="cta-group">
+    <a href="contact.html" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.25 1.17 2 2 0 012.24 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+      Request a Quote
+    </a>
+    <a href="services.html" class="btn-ghost">Explore Services →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">AMRITH</div>
+      <p class="footer-tagline">Amrith HVAC Systems — Pune's trusted engineering partner since 2004. Authorised Daikin VRV dealer.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">VRV / VRF Systems</a></li>
+        <li><a href="services.html">Ducted Central AC</a></li>
+        <li><a href="services.html">AMC Packages</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919822345678">+91 98223 45678</a></li>
+        <li><a href="mailto:info@amrithenterprises.com">info@amrithenterprises.com</a></li>
+        <li><a href="#">Pune, Maharashtra</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 Amrith HVAC Systems. All rights reserved.</span>
+    <span class="footer-badge">ISO Certified · Daikin Authorised</span>
+  </div>
+</footer>
+
+<a class="wa-btn" href="https://wa.me/919822345678" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.556 4.122 1.528 5.855L0 24l6.335-1.508A11.932 11.932 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.371l-.359-.213-3.722.886.921-3.631-.234-.373A9.818 9.818 0 112 12c0-5.42 4.398-9.818 9.818-9.818 5.421 0 9.818 4.398 9.818 9.818 0 5.421-4.397 9.818-9.818 9.818z"/></svg>
+</a>
+
+<script>
+// CURSOR
+const dot=document.getElementById('cur-dot'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+document.querySelectorAll('a,button,.proj-card,.filter-btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+(function rAF(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(rAF)})();
+
+// LOADER
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loader').classList.add('out')},1300)});
+
+// NAV
+var ham=document.getElementById('ham'),mob=document.getElementById('mob');
+ham.addEventListener('click',function(){ham.classList.toggle('open');mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});
+mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){ham.classList.remove('open');mob.classList.remove('open');document.body.style.overflow='';});});
+
+// CANVAS
+(function(){
+  const c=document.getElementById('heroCanvas');
+  const hero=document.querySelector('.proj-hero');
+  let W,H,particles=[];
+  function resize(){W=c.width=hero.offsetWidth;H=c.height=hero.offsetHeight}
+  window.addEventListener('resize',resize);resize();
+  const ctx=c.getContext('2d');
+  function P(){this.reset=function(){this.x=Math.random()*W;this.y=Math.random()*H+H;this.r=Math.random()*2+0.4;this.vy=Math.random()*0.7+0.2;this.vx=(Math.random()-.5)*.4;this.o=Math.random()*.3+0.04};this.reset();this.y=Math.random()*H}
+  for(var i=0;i<70;i++)particles.push(new P());
+  function draw(){ctx.clearRect(0,0,W,H);particles.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(0,200,212,'+p.o+')';ctx.fill();p.x+=p.vx;p.y-=p.vy;if(p.y<-10||p.x<-10||p.x>W+10)p.reset()});requestAnimationFrame(draw)}
+  draw();
+})();
+
+// COUNTERS
+function animCount(el){
+  var t=parseInt(el.getAttribute('data-target')),s=el.getAttribute('data-suffix')||'',dur=1600,start=null;
+  (function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1),ease=1-Math.pow(1-p,3);el.textContent=Math.floor(ease*t)+(p>=1?s:'');if(p<1)requestAnimationFrame(step)})(0);
+}
+
+// REVEAL + COUNTERS
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('vis');
+      if(e.target.hasAttribute('data-target'))animCount(e.target);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-target]').forEach(el=>io.observe(el));
+
+// FILTER
+function filterCards(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const grid=document.getElementById('projGrid');
+  // make all visible first with fade
+  document.querySelectorAll('.proj-card').forEach((card,i)=>{
+    const match=cat==='all'||card.dataset.cat===cat;
+    card.classList.toggle('hidden',!match);
+    if(match){
+      card.style.animationDelay=(i*0.04)+'s';
+      card.classList.add('fade-in');
+      setTimeout(()=>card.classList.remove('fade-in'),600);
+    }
+  });
+}
+</script>
+</body>
+</html>

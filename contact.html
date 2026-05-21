@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Amrith HVAC Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cabinet+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --aqua:#00c8d4;--aqua-deep:#0099a8;--dark:#040d0e;--dark2:#071518;
+  --dark3:#0a1c20;--white:#f4fafb;--gray:#8aacb0;--card:#0d2226;
+  --radius:14px;--trans:0.35s cubic-bezier(.4,0,.2,1);
+  --err:#ff5a5a;--ok:#00d48a;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cabinet Grotesk',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden;cursor:none}
+#cur-dot,#cur-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:opacity .3s}
+#cur-dot{width:6px;height:6px;background:var(--aqua)}
+#cur-ring{width:32px;height:32px;border:1.5px solid rgba(0,200,212,.55);transition:width .25s,height .25s,border-color .25s}
+body.hovering #cur-ring{width:48px;height:48px;border-color:var(--aqua)}
+#loader{position:fixed;inset:0;background:var(--dark);z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:opacity .6s,visibility .6s}
+#loader.out{opacity:0;visibility:hidden}
+.ld-logo{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);letter-spacing:.14em}
+.ld-logo span{color:var(--aqua);}
+.ld-bar{width:160px;height:2px;background:rgba(0,200,212,.15);border-radius:2px;overflow:hidden}
+.ld-fill{height:100%;width:0;background:var(--aqua);animation:ldFill 1.2s ease forwards}
+@keyframes ldFill{to{width:100%}}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:12px 40px;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(0,150,160,0.15);transition:all .35s;}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:#071518;text-decoration:none;display:block;}
+.nav-logo span{color:#0099a8;}
+.nav-links{display:flex;gap:32px;align-items:center;list-style:none;}
+.nav-links a{font-size:13px;color:rgba(7,21,24,0.6);text-decoration:none;font-weight:500;letter-spacing:0.3px;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:#0099a8;transition:width .25s;}
+.nav-links a:hover,.nav-links a.active{color:#071518;}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-cta{font-size:12px;font-weight:700;color:#040d0e;background:#00c8d4;padding:9px 20px;border-radius:100px;border:none;cursor:default;text-decoration:none;display:inline-block;letter-spacing:0.5px;text-transform:uppercase;font-family:'Cabinet Grotesk',sans-serif;transition:all .3s;}
+.nav-cta:hover{transform:scale(1.05);box-shadow:0 0 24px rgba(0,200,212,0.25);}
+.nav-dropdown{position:relative;display:flex;align-items:center;}
+.dd-arrow{transition:transform .2s;margin-left:3px;display:inline-block;}
+.nav-dropdown:hover .dd-arrow{transform:rotate(180deg);}
+.dropdown-menu{position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%) translateY(-6px);background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);border:1px solid rgba(0,200,212,0.2);border-radius:14px;padding:8px;min-width:210px;opacity:0;visibility:hidden;transition:all .25s cubic-bezier(.23,1,.32,1);box-shadow:0 16px 40px rgba(0,0,0,0.12);z-index:600;}
+.nav-dropdown:hover .dropdown-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+.dropdown-menu a{display:block;padding:9px 14px;font-size:13px;color:rgba(7,21,24,0.7)!important;text-decoration:none;border-radius:8px;transition:all .2s;font-weight:500;white-space:nowrap;}
+.dropdown-menu a::after{display:none!important;}
+.dropdown-menu a:hover{background:rgba(0,200,212,0.09);color:#0099a8!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:default;padding:4px;background:none;border:none;}
+.hamburger span{display:block;width:24px;height:1.5px;background:#071518;transition:all .3s;border-radius:2px;}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(4,13,14,.97);z-index:499;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:rgba(224,248,250,0.7);text-decoration:none;font-size:48px;font-family:'Bebas Neue',sans-serif;letter-spacing:-1px;transition:color .2s,transform .2s;}
+.mobile-menu a:hover{color:#00c8d4;transform:translateX(6px);}
+.mobile-menu-cta{font-size:14px!important;font-family:'Cabinet Grotesk',sans-serif!important;font-weight:700;background:#00c8d4;color:#040d0e!important;padding:13px 36px;border-radius:100px;margin-top:8px;transform:none!important;}
+
+.contact-hero{position:relative;min-height:380px;display:flex;align-items:center;overflow:hidden;padding:120px 5% 70px}
+.hero-canvas{position:absolute;inset:0;z-index:0}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(4,13,14,.9) 0%,rgba(0,153,168,.15) 100%);z-index:1}
+.hero-content{position:relative;z-index:2;max-width:640px}
+.hero-eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.hero-eyebrow::before{content:'';display:block;width:28px;height:2px;background:var(--aqua)}
+.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6rem);line-height:.95;color:var(--white);letter-spacing:.03em;margin-bottom:20px}
+.hero-h1 span{color:var(--aqua)}
+.hero-sub{color:var(--gray);font-size:1.05rem;line-height:1.7;max-width:480px}
+
+.contact-main{padding:80px 5%;display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start}
+.sec-label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sec-label::before{content:'';display:block;width:24px;height:2px;background:var(--aqua)}
+.info-h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);line-height:1;color:var(--white);margin-bottom:24px}
+.info-desc{color:var(--gray);font-size:.95rem;line-height:1.8;margin-bottom:36px}
+.info-cards{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.info-card{display:flex;align-items:flex-start;gap:16px;padding:20px;background:var(--card);border:1px solid rgba(0,200,212,.1);border-radius:12px;transition:border-color var(--trans),transform var(--trans)}
+.info-card:hover{border-color:rgba(0,200,212,.35);transform:translateX(4px)}
+.info-icon{width:44px;height:44px;border-radius:10px;background:rgba(0,200,212,.1);border:1px solid rgba(0,200,212,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.info-icon svg{width:20px;height:20px;stroke:var(--aqua);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.info-card-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--aqua);font-weight:700;margin-bottom:4px}
+.info-card-val{font-size:.92rem;color:var(--white);line-height:1.5}
+.info-card-val a{color:var(--white);text-decoration:none;transition:color var(--trans)}
+.info-card-val a:hover{color:var(--aqua)}
+.hours-wrap{background:var(--dark3);border:1px solid rgba(0,200,212,.1);border-radius:12px;padding:22px;margin-bottom:28px}
+.hours-title{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--aqua);font-weight:700;margin-bottom:16px}
+.hours-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(0,200,212,.07);font-size:.88rem}
+.hours-row:last-child{border-bottom:none}
+.hours-day{color:var(--gray)}
+.hours-time{color:var(--white);font-weight:600}
+.hours-time.closed{color:var(--gray);font-weight:400}
+.social-row{display:flex;gap:12px}
+.social-btn{width:42px;height:42px;border-radius:10px;background:rgba(0,200,212,.08);border:1px solid rgba(0,200,212,.2);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:var(--trans)}
+.social-btn:hover{background:rgba(0,200,212,.18);border-color:var(--aqua)}
+.social-btn svg{width:18px;height:18px;fill:var(--aqua)}
+
+/* FORM */
+.form-panel{background:var(--card);border:1px solid rgba(0,200,212,.12);border-radius:var(--radius);padding:44px 40px;position:relative;overflow:hidden}
+.form-panel::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,212,.08) 0%,transparent 70%);pointer-events:none}
+.form-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--white);margin-bottom:6px;letter-spacing:.05em}
+.form-subtitle{color:var(--gray);font-size:.88rem;margin-bottom:28px;line-height:1.6}
+.field{position:relative;margin-bottom:20px}
+.field input,.field select,.field textarea{width:100%;background:rgba(255,255,255,.04);border:1.5px solid rgba(0,200,212,.18);border-radius:8px;padding:22px 40px 8px 16px;font-size:.95rem;color:var(--white);font-family:'Cabinet Grotesk',sans-serif;transition:border-color var(--trans),background var(--trans);outline:none;-webkit-appearance:none;resize:none}
+.field select option{background:var(--dark2);color:var(--white)}
+.field textarea{min-height:120px;padding-right:16px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--aqua);background:rgba(0,200,212,.04)}
+.field label{position:absolute;left:16px;top:15px;font-size:.88rem;color:var(--gray);pointer-events:none;transition:top .22s ease,font-size .22s ease,color .22s ease;font-weight:500}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,
+.field select:focus+label,.field select.hasval+label,
+.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:7px;font-size:.68rem;color:var(--aqua);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.field input::placeholder,.field textarea::placeholder{color:transparent}
+.field.err input,.field.err select,.field.err textarea{border-color:var(--err)}
+.field.ok input,.field.ok select,.field.ok textarea{border-color:var(--ok)}
+.field-msg{font-size:.73rem;margin-top:5px;padding-left:2px;min-height:18px;display:block}
+.field.err .field-msg{color:var(--err)}
+.field.ok .field-msg{color:var(--ok)}
+.field-icon{position:absolute;right:14px;top:18px;pointer-events:none;opacity:0;transition:opacity .2s;font-size:.8rem;font-weight:900}
+.field.err .field-icon{opacity:1;color:var(--err)}
+.field.ok .field-icon{opacity:1;color:var(--ok)}
+.field select{color:transparent}
+.field select.hasval{color:var(--white)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.submit-btn{width:100%;padding:15px;background:var(--aqua);color:var(--dark);font-family:'Cabinet Grotesk',sans-serif;font-size:1rem;font-weight:800;letter-spacing:.04em;border:none;border-radius:8px;cursor:pointer;transition:var(--trans);display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.submit-btn:hover{background:var(--aqua-deep);color:var(--white);transform:translateY(-2px)}
+.submit-btn:active{transform:translateY(0)}
+.submit-btn.loading{background:rgba(0,200,212,.4);pointer-events:none}
+.spinner{width:18px;height:18px;border:2.5px solid rgba(4,13,14,.3);border-top-color:var(--dark);border-radius:50%;animation:spin .7s linear infinite;display:none}
+.submit-btn.loading .spinner{display:block}
+.submit-btn.loading .btn-text{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.success-screen{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;min-height:400px}
+.success-screen.show{display:flex}
+.success-icon{width:80px;height:80px;border-radius:50%;background:rgba(0,212,138,.12);border:2px solid rgba(0,212,138,.4);display:flex;align-items:center;justify-content:center;margin-bottom:24px;animation:scaleIn .5s ease}
+@keyframes scaleIn{from{transform:scale(0)}to{transform:scale(1)}}
+.success-icon svg{width:36px;height:36px;stroke:#00d48a;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.success-h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--white);margin-bottom:10px;letter-spacing:.05em}
+.success-p{color:var(--gray);font-size:.95rem;line-height:1.7;max-width:340px;margin-bottom:28px}
+.success-back{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:rgba(0,200,212,.1);border:1.5px solid rgba(0,200,212,.3);border-radius:8px;color:var(--aqua);font-weight:700;font-size:.9rem;cursor:pointer;transition:var(--trans);font-family:'Cabinet Grotesk',sans-serif}
+.success-back:hover{background:rgba(0,200,212,.18);border-color:var(--aqua)}
+
+/* MAP */
+.map-section{padding:0 5% 80px}
+.map-wrap{border-radius:var(--radius);overflow:hidden;border:1px solid rgba(0,200,212,.15)}
+.map-inner{background:var(--dark3);height:360px;position:relative;overflow:hidden}
+.map-svg{width:100%;height:100%}
+.map-overlay-card{position:absolute;top:24px;left:24px;background:rgba(4,13,14,.92);backdrop-filter:blur(12px);border:1px solid rgba(0,200,212,.2);border-radius:12px;padding:20px 24px;max-width:240px}
+.map-card-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--aqua);letter-spacing:.06em;margin-bottom:10px}
+.map-card-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+.map-card-row svg{width:14px;height:14px;stroke:var(--aqua);fill:none;stroke-width:2;flex-shrink:0;margin-top:2px}
+.map-card-row span{font-size:.82rem;color:var(--gray);line-height:1.5}
+.map-link{display:block;text-align:center;padding:16px;background:var(--dark2);color:var(--aqua);font-weight:700;font-size:.88rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-top:1px solid rgba(0,200,212,.1);transition:background var(--trans)}
+.map-link:hover{background:rgba(0,200,212,.08)}
+
+/* FAQ + AREAS */
+.quick-section{padding:0 5% 80px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.quick-card{background:var(--card);border:1px solid rgba(0,200,212,.1);border-radius:var(--radius);padding:32px}
+.quick-card-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--white);margin-bottom:18px;letter-spacing:.05em}
+.faq-item{border-bottom:1px solid rgba(0,200,212,.08);padding:14px 0;cursor:pointer}
+.faq-item:last-child{border-bottom:none}
+.faq-q{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.9rem;color:var(--white);gap:12px;transition:color var(--trans)}
+.faq-q:hover{color:var(--aqua)}
+.faq-arrow{font-size:.65rem;color:var(--aqua);transition:transform var(--trans);flex-shrink:0}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s ease;color:var(--gray);font-size:.86rem;line-height:1.75}
+.faq-item.open .faq-a{max-height:200px;padding-top:10px}
+.service-area-list{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.area-tag{padding:6px 16px;border:1px solid rgba(0,200,212,.18);border-radius:30px;font-size:.8rem;color:var(--gray);background:rgba(0,200,212,.04);transition:var(--trans)}
+.area-tag:hover{border-color:var(--aqua);color:var(--aqua)}
+
+footer{background:var(--dark2);border-top:1px solid rgba(0,200,212,.1);padding:60px 5% 30px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--aqua);letter-spacing:.1em;margin-bottom:14px}
+.footer-tagline{color:var(--gray);font-size:.88rem;line-height:1.7}
+.footer-col h4{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--aqua);margin-bottom:16px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{color:var(--gray);text-decoration:none;font-size:.88rem;transition:color var(--trans)}
+.footer-col ul li a:hover{color:var(--aqua)}
+.footer-bottom{border-top:1px solid rgba(0,200,212,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:.8rem;color:var(--gray)}
+.footer-badge{font-size:.75rem;color:var(--aqua);font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,200,212,.08);padding:4px 14px;border-radius:20px;border:1px solid rgba(0,200,212,.2)}
+.wa-btn{position:fixed;bottom:30px;right:30px;z-index:900;width:52px;height:52px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 24px rgba(37,211,102,.4);animation:waPulse 2.4s ease infinite}
+@keyframes waPulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.4)}50%{box-shadow:0 6px 40px rgba(37,211,102,.7)}}
+.wa-btn svg{width:26px;height:26px;fill:#fff}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.vis{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.vis{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .nav-links{display:none}.hamburger{display:flex}
+  .contact-main{grid-template-columns:1fr}
+  .quick-section{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .field-row{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .form-panel{padding:28px 20px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+<div id="loader"><div class="ld-logo">AMRITH <span>HVAC</span> SYSTEMS</div><div class="ld-bar"><div class="ld-fill"></div></div></div>
+
+<div class="mobile-menu" id="mob">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="projects.html">Projects</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="mobile-menu-cta">Get Quote</a>
+</div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">Amrith HVAC <span>Systems</span></a>
+  <div class="nav-links">
+    <a href="about.html">About</a>
+    <div class="nav-dropdown">
+      <a href="services.html">Services <svg class="dd-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></a>
+      <div class="dropdown-menu">
+        <a href="services.html">Air Conditioning</a>
+        <a href="services.html">VRF / VRV Systems</a>
+        <a href="services.html">Ventilation</a>
+        <a href="services.html">Indoor Air Quality</a>
+        <a href="services.html">MEP Services</a>
+        <a href="services.html">AMC &amp; Maintenance</a>
+      </div>
+    </div>
+    <a href="projects.html">Projects</a>
+    <a href="index.html#clients">Clients</a>
+    <a href="contact.html" class="active">Contact</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <a href="contact.html" class="nav-cta">Get Quote</a>
+    <button class="hamburger" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="contact-hero">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Reach Out</div>
+    <h1 class="hero-h1">LET'S BUILD<br><span>TOGETHER</span></h1>
+    <p class="hero-sub">Get a free site survey, a detailed quotation, or just talk to our engineers — we respond within 4 business hours.</p>
+  </div>
+</section>
+
+<section class="contact-main">
+  <!-- INFO PANEL -->
+  <div>
+    <div class="sec-label reveal-left">Find Us</div>
+    <h2 class="info-h2 reveal-left">We're Here to Help<br><span style="color:var(--aqua)">Anytime</span></h2>
+    <p class="info-desc reveal-left">Whether you need a new HVAC system, an AMC for existing equipment, or an energy audit — our engineers are ready.</p>
+    <div class="info-cards">
+      <div class="info-card reveal-left">
+        <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.25 1.17 2 2 0 012.24 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg></div>
+        <div><div class="info-card-label">Phone</div><div class="info-card-val"><a href="tel:+919822345678">+91 98223 45678</a><br><a href="tel:+912025678901">+91 20 2567 8901</a></div></div>
+      </div>
+      <div class="info-card reveal-left">
+        <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="info-card-label">Email</div><div class="info-card-val"><a href="mailto:info@amrithenterprises.com">info@amrithenterprises.com</a><br><a href="mailto:service@amrithenterprises.com">service@amrithenterprises.com</a></div></div>
+      </div>
+      <div class="info-card reveal-left">
+        <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="info-card-label">Office</div><div class="info-card-val">Survey No. 123, Viman Nagar,<br>Pune – 411014, Maharashtra</div></div>
+      </div>
+    </div>
+    <div class="hours-wrap reveal-left">
+      <div class="hours-title">Business Hours</div>
+      <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">9:00 AM – 6:30 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">9:00 AM – 2:00 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time closed">Closed</span></div>
+      <div class="hours-row"><span class="hours-day">Emergency (AMC clients)</span><span class="hours-time" style="color:var(--aqua)">24/7</span></div>
+    </div>
+    <div class="social-row reveal-left">
+      <a href="#" class="social-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/></svg></a>
+      <a href="#" class="social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+      <a href="https://wa.me/919822345678" target="_blank" class="social-btn" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.556 4.122 1.528 5.855L0 24l6.335-1.508A11.932 11.932 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.371l-.359-.213-3.722.886.921-3.631-.234-.373A9.818 9.818 0 112 12c0-5.42 4.398-9.818 9.818-9.818 5.421 0 9.818 4.398 9.818 9.818 0 5.421-4.397 9.818-9.818 9.818z"/></svg></a>
+    </div>
+  </div>
+
+  <!-- FORM PANEL -->
+  <div class="form-panel reveal-right">
+    <div id="formView">
+      <div class="form-title">Request a Quote</div>
+      <div class="form-subtitle">Fill in your details and our team will get back to you within 4 hours.</div>
+      <form id="contactForm" novalidate>
+        <div class="field-row">
+          <div class="field" id="f-name">
+            <input type="text" id="name" placeholder=" " autocomplete="off">
+            <label for="name">Full Name</label>
+            <span class="field-icon"></span>
+            <span class="field-msg"></span>
+          </div>
+          <div class="field" id="f-phone">
+            <input type="tel" id="phone" placeholder=" " autocomplete="off">
+            <label for="phone">Phone Number</label>
+            <span class="field-icon"></span>
+            <span class="field-msg"></span>
+          </div>
+        </div>
+        <div class="field" id="f-email">
+          <input type="email" id="email" placeholder=" " autocomplete="off">
+          <label for="email">Email Address</label>
+          <span class="field-icon"></span>
+          <span class="field-msg"></span>
+        </div>
+        <div class="field" id="f-company">
+          <input type="text" id="company" placeholder=" " autocomplete="off">
+          <label for="company">Company / Organisation</label>
+          <span class="field-icon"></span>
+          <span class="field-msg"></span>
+        </div>
+        <div class="field" id="f-service">
+          <select id="service" onchange="this.classList.add('hasval')">
+            <option value="" disabled selected hidden></option>
+            <option>VRV / VRF System</option>
+            <option>Ducted Central AC</option>
+            <option>Split / Cassette AC</option>
+            <option>AMC / Maintenance Contract</option>
+            <option>Energy Audit &amp; Consulting</option>
+            <option>Other</option>
+          </select>
+          <label for="service">Service Required</label>
+          <span class="field-icon"></span>
+          <span class="field-msg"></span>
+        </div>
+        <div class="field" id="f-msg">
+          <textarea id="msg" placeholder=" " rows="4"></textarea>
+          <label for="msg">Project Details / Message</label>
+          <span class="field-icon"></span>
+          <span class="field-msg"></span>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <div class="spinner"></div>
+          <span class="btn-text">Send Enquiry →</span>
+        </button>
+      </form>
+    </div>
+    <div class="success-screen" id="successView">
+      <div class="success-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="success-h3">Message Sent!</div>
+      <p class="success-p">Thank you for reaching out. Our team will contact you within 4 business hours with a tailored response.</p>
+      <button class="success-back" onclick="resetForm()">← Send Another Enquiry</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section">
+  <div class="map-wrap reveal">
+    <div class="map-inner">
+      <svg class="map-svg" viewBox="0 0 1200 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="1200" height="360" fill="#071518"/>
+        <line x1="0" y1="90" x2="1200" y2="90" stroke="#0d2226" stroke-width="8"/>
+        <line x1="0" y1="180" x2="1200" y2="180" stroke="#0d2226" stroke-width="8"/>
+        <line x1="0" y1="270" x2="1200" y2="270" stroke="#0d2226" stroke-width="8"/>
+        <line x1="150" y1="0" x2="150" y2="360" stroke="#0d2226" stroke-width="8"/>
+        <line x1="300" y1="0" x2="300" y2="360" stroke="#0d2226" stroke-width="8"/>
+        <line x1="450" y1="0" x2="450" y2="360" stroke="#0d2226" stroke-width="8"/>
+        <line x1="600" y1="0" x2="600" y2="360" stroke="#0d2226" stroke-width="8"/>
+        <line x1="750" y1="0" x2="750" y2="360" stroke="#0d2226" stroke-width="8"/>
+        <line x1="900" y1="0" x2="900" y2="360" stroke="#0d2226" stroke-width="8"/>
+        <line x1="1050" y1="0" x2="1050" y2="360" stroke="#0d2226" stroke-width="8"/>
+        <line x1="0" y1="90" x2="1200" y2="90" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="0" y1="180" x2="1200" y2="180" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="0" y1="270" x2="1200" y2="270" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="150" y1="0" x2="150" y2="360" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="300" y1="0" x2="300" y2="360" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="450" y1="0" x2="450" y2="360" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="600" y1="0" x2="600" y2="360" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="750" y1="0" x2="750" y2="360" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="900" y1="0" x2="900" y2="360" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <line x1="1050" y1="0" x2="1050" y2="360" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.18"/>
+        <rect x="160" y="100" width="130" height="70" rx="4" fill="#0a1c20" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.3"/>
+        <rect x="310" y="100" width="130" height="70" rx="4" fill="#0a1c20" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.3"/>
+        <rect x="160" y="190" width="130" height="70" rx="4" fill="#0a1c20" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.3"/>
+        <rect x="310" y="190" width="130" height="70" rx="4" fill="#0a1c20" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.3"/>
+        <rect x="460" y="100" width="130" height="70" rx="4" fill="#0a1c20" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.3"/>
+        <rect x="760" y="100" width="130" height="70" rx="4" fill="#0a1c20" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.3"/>
+        <rect x="910" y="100" width="130" height="70" rx="4" fill="#0a1c20" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.3"/>
+        <rect x="760" y="190" width="130" height="70" rx="4" fill="#0a1c20" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.3"/>
+        <rect x="910" y="190" width="130" height="70" rx="4" fill="#0a1c20" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.3"/>
+        <rect x="1060" y="100" width="130" height="160" rx="4" fill="#0a1c20" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.3"/>
+        <rect x="160" y="10" width="130" height="70" rx="4" fill="#0a1c20" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.3"/>
+        <rect x="460" y="280" width="130" height="70" rx="4" fill="#0a1c20" stroke="#00c8d4" stroke-width="0.5" stroke-opacity="0.3"/>
+        <!-- Highlighted block -->
+        <rect x="460" y="190" width="280" height="70" rx="6" fill="#00c8d4" fill-opacity="0.12" stroke="#00c8d4" stroke-width="1.5" stroke-opacity="0.7"/>
+        <circle cx="600" cy="225" r="8" fill="#00c8d4" fill-opacity="0.9"/>
+        <circle cx="600" cy="225" r="14" fill="none" stroke="#00c8d4" stroke-width="1.5" stroke-opacity="0.5"/>
+        <circle cx="600" cy="225" r="24" fill="none" stroke="#00c8d4" stroke-width="0.8" stroke-opacity="0.25"/>
+        <text x="600" y="260" text-anchor="middle" fill="#00c8d4" font-size="11" font-family="sans-serif" letter-spacing="2" opacity="0.7" font-weight="bold">AMRITH HVAC · VIMAN NAGAR, PUNE</text>
+      </svg>
+      <div class="map-overlay-card">
+        <div class="map-card-title">Amrith HVAC Systems</div>
+        <div class="map-card-row"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Survey No. 123, Viman Nagar, Pune – 411014</span></div>
+        <div class="map-card-row"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07"/></svg><span>+91 98223 45678</span></div>
+      </div>
+    </div>
+    <a href="https://maps.google.com/?q=Viman+Nagar+Pune" target="_blank" rel="noopener" class="map-link">Open in Google Maps →</a>
+  </div>
+</section>
+
+<!-- FAQ + SERVICE AREAS -->
+<section class="quick-section">
+  <div class="quick-card reveal-left">
+    <div class="quick-card-title">Common Questions</div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Do you offer free site surveys? <span class="faq-arrow">▼</span></div><div class="faq-a">Yes — for eligible projects we conduct a free site survey and provide a no-obligation quotation. Contact us to check if your project qualifies.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How quickly can installation begin? <span class="faq-arrow">▼</span></div><div class="faq-a">Typically within 2–4 weeks of order confirmation, depending on project size and equipment lead times. Emergency replacements can often be faster.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Do you service brands other than Daikin? <span class="faq-arrow">▼</span></div><div class="faq-a">Absolutely. Our service teams cover all major brands including Carrier, Voltas, Blue Star, LG, Samsung, Hitachi, and Mitsubishi Electric.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">What is your AMC response time? <span class="faq-arrow">▼</span></div><div class="faq-a">Premium AMC clients receive a guaranteed response within 4 hours of a breakdown call, 24/7 including weekends and public holidays.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Do you work outside Pune? <span class="faq-arrow">▼</span></div><div class="faq-a">Yes — we have delivered projects across Pune, Mumbai, Nashik, Aurangabad, Nagpur, and several other locations across Maharashtra and beyond.</div></div>
+  </div>
+  <div class="quick-card reveal-right">
+    <div class="quick-card-title">Service Areas</div>
+    <p style="color:var(--gray);font-size:.88rem;line-height:1.7;margin-bottom:20px">We serve clients across Maharashtra and beyond. Core territory includes:</p>
+    <ul class="service-area-list">
+      <li class="area-tag">Pune</li><li class="area-tag">Mumbai</li><li class="area-tag">Nashik</li>
+      <li class="area-tag">Aurangabad</li><li class="area-tag">Nagpur</li><li class="area-tag">Solapur</li>
+      <li class="area-tag">Kolhapur</li><li class="area-tag">Satara</li><li class="area-tag">Ahmednagar</li>
+      <li class="area-tag">Pimpri-Chinchwad</li><li class="area-tag">Navi Mumbai</li><li class="area-tag">Thane</li>
+    </ul>
+    <p style="color:var(--gray);font-size:.82rem;margin-top:20px;line-height:1.6">Projects outside this region are evaluated on request — don't hesitate to reach out regardless of location.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-logo">AMRITH</div><p class="footer-tagline">Amrith HVAC Systems — Pune's trusted engineering partner since 2004. Authorised Daikin VRV dealer.</p></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">VRV / VRF Systems</a></li><li><a href="services.html">Ducted Central AC</a></li><li><a href="services.html">AMC Packages</a></li><li><a href="services.html">Energy Audit</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+919822345678">+91 98223 45678</a></li><li><a href="mailto:info@amrithenterprises.com">info@amrithenterprises.com</a></li><li><a href="#">Viman Nagar, Pune</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 Amrith HVAC Systems. All rights reserved.</span>
+    <span class="footer-badge">ISO Certified · Daikin Authorised</span>
+  </div>
+</footer>
+
+<a class="wa-btn" href="https://wa.me/919822345678" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.556 4.122 1.528 5.855L0 24l6.335-1.508A11.932 11.932 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.371l-.359-.213-3.722.886.921-3.631-.234-.373A9.818 9.818 0 112 12c0-5.42 4.398-9.818 9.818-9.818 5.421 0 9.818 4.398 9.818 9.818 0 5.421-4.397 9.818-9.818 9.818z"/></svg>
+</a>
+
+<script>
+// CURSOR
+const dot=document.getElementById('cur-dot'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+document.querySelectorAll('a,button,.info-card,.faq-item,.area-tag').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+(function rAF(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(rAF)})();
+
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loader').classList.add('out')},1300)});
+var ham=document.getElementById('ham'),mob=document.getElementById('mob');
+ham.addEventListener('click',function(){ham.classList.toggle('open');mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});
+mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){ham.classList.remove('open');mob.classList.remove('open');document.body.style.overflow='';});});
+
+// CANVAS
+(function(){
+  const c=document.getElementById('heroCanvas'),hero=document.querySelector('.contact-hero');
+  let W,H,particles=[];
+  function resize(){W=c.width=hero.offsetWidth;H=c.height=hero.offsetHeight}
+  window.addEventListener('resize',resize);resize();
+  const ctx=c.getContext('2d');
+  function P(){this.reset=function(){this.x=Math.random()*W;this.y=Math.random()*H+H;this.r=Math.random()*2+0.4;this.vy=Math.random()*.7+.2;this.vx=(Math.random()-.5)*.4;this.o=Math.random()*.3+.04};this.reset();this.y=Math.random()*H}
+  for(var i=0;i<60;i++)particles.push(new P());
+  function draw(){ctx.clearRect(0,0,W,H);particles.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(0,200,212,'+p.o+')';ctx.fill();p.x+=p.vx;p.y-=p.vy;if(p.y<-10||p.x<-10||p.x>W+10)p.reset()});requestAnimationFrame(draw)}
+  draw();
+})();
+
+// VALIDATION
+const rules={
+  name:{test:v=>v.trim().length>=2,err:'Please enter your full name'},
+  phone:{test:v=>/^[+\d\s\-()]{8,15}$/.test(v.trim()),err:'Enter a valid phone number'},
+  email:{test:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),err:'Enter a valid email address'},
+  company:{test:v=>v.trim().length>=2,err:'Please enter your company name'},
+  service:{test:v=>v!=='',err:'Please select a service'},
+  msg:{test:v=>v.trim().length>=10,err:'Please describe your project (min 10 chars)'}
+};
+function setField(id,state,msg){
+  const w=document.getElementById('f-'+id);if(!w)return;
+  w.classList.remove('ok','err');if(state)w.classList.add(state);
+  const ic=w.querySelector('.field-icon'),ms=w.querySelector('.field-msg');
+  if(ic)ic.textContent=state==='ok'?'✓':state==='err'?'✕':'';
+  if(ms)ms.textContent=msg||'';
+}
+function validateField(id){
+  const el=document.getElementById(id),rule=rules[id];
+  if(!el||!rule)return true;
+  const ok=rule.test(el.value);
+  setField(id,ok?'ok':'err',ok?'':rule.err);
+  return ok;
+}
+['name','phone','email','company','service','msg'].forEach(id=>{
+  const el=document.getElementById(id);if(!el)return;
+  el.addEventListener('blur',()=>{if(el.value)validateField(id)});
+  el.addEventListener('input',()=>{const w=document.getElementById('f-'+id);if(w&&w.classList.contains('err'))validateField(id)});
+});
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const ids=['name','phone','email','company','service','msg'];
+  let allOk=true;ids.forEach(id=>{if(!validateField(id))allOk=false});
+  if(!allOk)return;
+  const btn=document.getElementById('submitBtn');btn.classList.add('loading');
+  setTimeout(()=>{
+    btn.classList.remove('loading');
+    document.getElementById('formView').style.display='none';
+    document.getElementById('successView').classList.add('show');
+  },1800);
+});
+function resetForm(){
+  document.getElementById('contactForm').reset();
+  ['name','phone','email','company','service','msg'].forEach(id=>setField(id,'',''));
+  document.getElementById('formView').style.display='';
+  document.getElementById('successView').classList.remove('show');
+  const sel=document.getElementById('service');if(sel)sel.classList.remove('hasval');
+}
+
+// FAQ
+function toggleFaq(item){
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+// REVEAL
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}});
+},{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

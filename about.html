@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Amrith HVAC Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+:root{--aqua:#00c8d4;--aqua-deep:#0099a8;--aqua-glow:rgba(0,200,212,0.25);--dark:#040d0e;--dark2:#071518;--dark3:#0a1f22;--white:#f0fafb;--muted:rgba(224,248,250,0.45);--border:rgba(0,200,212,0.15);}
+html{scroll-behavior:smooth;}
+body{font-family:'Cabinet Grotesk',sans-serif;background:#fff;color:#071518;overflow-x:hidden;cursor:none;}
+.c-dot{position:fixed;width:7px;height:7px;background:var(--aqua);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:0 0 10px var(--aqua);}
+.c-ring{position:fixed;width:40px;height:40px;border:1px solid rgba(0,200,212,0.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+.c-ring.hovering{width:70px;height:70px;border-color:var(--aqua);}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--dark);z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:opacity .6s,visibility .6s}
+#loader.out{opacity:0;visibility:hidden}
+.ld-logo{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);letter-spacing:.14em}
+.ld-logo span{color:var(--aqua);}
+.ld-bar{width:160px;height:2px;background:rgba(0,200,212,.15);border-radius:2px;overflow:hidden}
+.ld-fill{height:100%;width:0;background:var(--aqua);animation:ldFill 1.2s ease forwards}
+@keyframes ldFill{to{width:100%}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:12px 40px;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(0,150,160,0.15);transition:all .35s;}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:#071518;text-decoration:none;display:block;}
+.nav-logo span{color:var(--aqua-deep);}
+.nav-links{display:flex;gap:32px;align-items:center;}
+.nav-links a{font-size:13px;color:rgba(7,21,24,0.6);text-decoration:none;font-weight:500;letter-spacing:0.3px;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--aqua-deep);transition:width .25s;}
+.nav-links a:hover,.nav-links a.active{color:#071518;}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-cta{font-size:12px;font-weight:700;color:var(--dark);background:var(--aqua);padding:9px 20px;border-radius:100px;border:none;cursor:none;text-decoration:none;display:inline-block;letter-spacing:0.5px;text-transform:uppercase;font-family:'Cabinet Grotesk',sans-serif;transition:all .3s;}
+.nav-cta:hover{transform:scale(1.05);box-shadow:0 0 24px rgba(0,200,212,0.25);}
+.nav-dropdown{position:relative;display:flex;align-items:center;}
+.dd-arrow{transition:transform .2s;margin-left:3px;display:inline-block;}
+.nav-dropdown:hover .dd-arrow{transform:rotate(180deg);}
+.dropdown-menu{position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%) translateY(-6px);background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);border:1px solid rgba(0,200,212,0.2);border-radius:14px;padding:8px;min-width:210px;opacity:0;visibility:hidden;transition:all .25s cubic-bezier(.23,1,.32,1);box-shadow:0 16px 40px rgba(0,0,0,0.12);z-index:600;}
+.nav-dropdown:hover .dropdown-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+.dropdown-menu a{display:block;padding:9px 14px;font-size:13px;color:rgba(7,21,24,0.7)!important;text-decoration:none;border-radius:8px;transition:all .2s;font-weight:500;white-space:nowrap;}
+.dropdown-menu a::after{display:none!important;}
+.dropdown-menu a:hover{background:rgba(0,200,212,0.09);color:var(--aqua-deep)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:none;padding:4px;background:none;border:none;}
+.hamburger span{display:block;width:24px;height:1.5px;background:#071518;transition:all .3s;border-radius:2px;}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mobile-nav{position:fixed;inset:0;z-index:490;background:rgba(4,13,14,0.98);backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.23,1,.32,1);pointer-events:none;}
+.mobile-nav.open{transform:translateY(0);pointer-events:all;}
+.mobile-nav a{font-family:'Bebas Neue',sans-serif;font-size:48px;color:rgba(224,248,250,0.7);text-decoration:none;letter-spacing:-1px;transition:color .2s,transform .2s;}
+.mobile-nav a:hover{color:var(--aqua);transform:translateX(6px);}
+.mobile-nav-cta{font-size:14px!important;font-family:'Cabinet Grotesk',sans-serif!important;font-weight:700;letter-spacing:1px;background:var(--aqua);color:var(--dark)!important;padding:13px 36px;border-radius:100px;margin-top:8px;transform:none!important;}
+
+/* PAGE HERO */
+.page-hero{padding:140px 40px 80px;background:var(--dark2);position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 70% 50%,rgba(0,200,212,0.07),transparent);}
+.page-hero-canvas{position:absolute;inset:0;z-index:0;pointer-events:none;}
+.page-hero>*:not(canvas){position:relative;z-index:1;}
+.page-hero-eyebrow{font-size:11px;font-weight:700;color:var(--aqua);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.page-hero-eyebrow::before{content:'';width:20px;height:1px;background:var(--aqua);}
+.page-hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,9vw,130px);line-height:0.88;letter-spacing:-2px;color:var(--white);}
+.page-hero h1 span{color:var(--aqua);}
+.page-hero-sub{font-size:16px;color:var(--muted);line-height:1.7;font-weight:300;max-width:560px;margin-top:24px;}
+
+/* SECTIONS */
+.section{padding:100px 40px;}
+.section-alt{background:#f0fafb;}
+.section-white{background:#ffffff;}
+.section-dark{background:var(--dark2);}
+.eyebrow{font-size:11px;font-weight:700;color:var(--aqua-deep);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--aqua-deep);}
+.sec-h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,64px);line-height:0.92;letter-spacing:-1px;color:#071518;margin-bottom:20px;}
+.sec-h2-light{color:var(--white);}
+.sec-sub{font-size:15px;color:rgba(7,21,24,0.55);line-height:1.75;font-weight:300;max-width:560px;}
+.sec-sub-light{color:var(--muted);}
+
+/* STORY */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.story-text p{font-size:15px;color:rgba(7,21,24,0.6);line-height:1.85;font-weight:300;margin-bottom:20px;}
+.story-visual{position:relative;}
+.story-card{background:var(--dark2);border-radius:20px;padding:40px;border:1px solid var(--border);}
+.story-year{font-family:'Bebas Neue',sans-serif;font-size:80px;color:var(--aqua);line-height:1;margin-bottom:8px;letter-spacing:-3px;}
+.story-year-label{font-size:13px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.story-divider{width:40px;height:2px;background:var(--aqua);margin:20px 0;}
+.story-desc{font-size:14px;color:var(--muted);line-height:1.7;font-weight:300;}
+.story-img-wrap{border-radius:20px;overflow:hidden;border:1px solid var(--border);}
+.story-img-wrap img{width:100%;height:420px;object-fit:cover;display:block;transition:transform .5s ease;}
+.story-img-wrap:hover img{transform:scale(1.03);}
+.story-float{position:absolute;bottom:-20px;right:-20px;background:var(--aqua);border-radius:14px;padding:16px 22px;}
+.story-float-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--dark);line-height:1;}
+.story-float-label{font-size:11px;color:var(--dark);font-weight:700;letter-spacing:0.5px;}
+
+/* TIMELINE */
+.timeline{margin-top:60px;position:relative;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--aqua-deep),rgba(0,150,160,0.1));}
+.tl-item{padding-left:36px;margin-bottom:44px;position:relative;}
+.tl-item:last-child{margin-bottom:0;}
+.tl-dot{position:absolute;left:-6px;top:6px;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid var(--aqua-deep);transition:all .3s;}
+.tl-item:hover .tl-dot{background:var(--aqua);border-color:var(--aqua);box-shadow:0 0 14px rgba(0,200,212,0.4);}
+.tl-year{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--aqua-deep);letter-spacing:1px;margin-bottom:4px;}
+.tl-title{font-size:15px;font-weight:700;color:#071518;margin-bottom:4px;}
+.tl-desc{font-size:13px;color:rgba(7,21,24,0.55);line-height:1.6;font-weight:300;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(0,200,212,0.1);border-radius:20px;overflow:hidden;border:1px solid var(--border);}
+.stat-box{background:var(--dark2);padding:48px 36px;text-align:center;transition:background .3s;position:relative;}
+.stat-box::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--aqua);transition:width .4s;}
+.stat-box:hover{background:rgba(0,200,212,0.06);}
+.stat-box:hover::after{width:60%;}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:56px;color:var(--white);line-height:1;}
+.stat-n sup{font-size:24px;color:var(--aqua);vertical-align:super;}
+.stat-l{font-size:12px;color:rgba(0,200,212,0.45);margin-top:6px;letter-spacing:1px;text-transform:uppercase;}
+
+/* MISSION VISION */
+.mv-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.mv-card{background:#ffffff;border:1px solid rgba(0,150,160,0.12);border-radius:20px;padding:36px;transition:all .35s;position:relative;overflow:hidden;}
+.mv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--aqua),transparent);transform:scaleX(0);transition:transform .4s;}
+.mv-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,200,212,0.1);}
+.mv-card:hover::before{transform:scaleX(1);}
+.mv-icon{width:52px;height:52px;background:rgba(0,200,212,0.08);border:1px solid rgba(0,150,160,0.15);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;transition:all .3s;}
+.mv-card:hover .mv-icon{background:rgba(0,200,212,0.14);}
+.mv-icon svg{width:24px;height:24px;stroke:var(--aqua-deep);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.mv-title{font-family:'Bebas Neue',sans-serif;font-size:26px;color:#071518;margin-bottom:12px;}
+.mv-desc{font-size:13px;color:rgba(7,21,24,0.55);line-height:1.75;font-weight:300;}
+
+/* VALUES */
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px;}
+.val-card{display:flex;align-items:flex-start;gap:16px;background:#ffffff;border:1px solid rgba(0,150,160,0.1);border-radius:16px;padding:24px;transition:all .3s;}
+.val-card:hover{border-color:rgba(0,200,212,0.28);box-shadow:0 8px 30px rgba(0,200,212,0.07);transform:translateY(-3px);}
+.val-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--aqua-deep);line-height:1;flex-shrink:0;}
+.val-text h4{font-size:14px;font-weight:700;color:#071518;margin-bottom:4px;}
+.val-text p{font-size:13px;color:rgba(7,21,24,0.5);line-height:1.6;font-weight:300;}
+
+/* DAIKIN */
+.daikin-section{background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 40px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.daikin-badge-big{display:inline-flex;align-items:center;gap:12px;background:rgba(0,200,212,0.07);border:1px solid var(--border);border-radius:14px;padding:16px 24px;margin-top:24px;}
+.daikin-dot-big{width:10px;height:10px;background:var(--aqua);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.daikin-badge-txt{font-size:14px;color:var(--white);font-weight:500;}
+.daikin-badge-txt span{color:var(--aqua);}
+.daikin-points{display:flex;flex-direction:column;gap:14px;margin-top:32px;}
+.daikin-point{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);}
+.daikin-point::before{content:'';width:6px;height:6px;background:var(--aqua);border-radius:50%;flex-shrink:0;}
+
+/* CERTIFICATIONS */
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
+.cert-card{background:#ffffff;border:1px solid rgba(0,150,160,0.12);border-radius:16px;padding:28px;text-align:center;transition:all .35s;}
+.cert-card:hover{border-color:rgba(0,200,212,0.25);transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,200,212,0.08);}
+.cert-icon{width:56px;height:56px;background:rgba(0,200,212,0.08);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+.cert-icon svg{width:26px;height:26px;stroke:var(--aqua-deep);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.cert-name{font-family:'Bebas Neue',sans-serif;font-size:20px;color:#071518;letter-spacing:0.5px;margin-bottom:6px;}
+.cert-desc{font-size:12px;color:rgba(7,21,24,0.5);line-height:1.5;font-weight:300;}
+
+/* FOOTER */
+footer{background:#020a0b;border-top:1px solid var(--border);padding:52px 40px 32px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;margin-bottom:40px;}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--white);margin-bottom:14px;}
+.foot-logo span{color:var(--aqua);}
+.foot-brand p{font-size:13px;color:var(--muted);line-height:1.7;font-weight:300;max-width:260px;}
+.foot-col h4{font-size:11px;font-weight:700;color:var(--aqua);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;}
+.foot-col a{display:block;font-size:13px;color:rgba(224,248,250,0.35);text-decoration:none;margin-bottom:8px;transition:color .2s;}
+.foot-col a:hover{color:var(--aqua);}
+.foot-col p{font-size:13px;color:rgba(224,248,250,0.35);line-height:1.6;}
+.foot-col p strong{color:var(--white);display:block;margin-bottom:3px;}
+.foot-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--border);}
+.foot-cr{font-size:11px;color:rgba(0,200,212,0.2);}
+
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:999;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(37,211,102,0.4);text-decoration:none;transition:transform .3s;}
+.wa-float:hover{transform:scale(1.1);}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.23,1,.32,1),transform .9s cubic-bezier(.23,1,.32,1);}
+.reveal.up{opacity:1;transform:translateY(0);}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+@media(max-width:960px){
+  nav{padding:16px 20px;} .nav-links{display:none;} .hamburger{display:flex;}
+  .section{padding:72px 20px;}
+  .story-grid{grid-template-columns:1fr;gap:40px;}
+  .story-float{position:static;margin-top:16px;display:inline-block;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .mv-grid{grid-template-columns:1fr;} .values-grid{grid-template-columns:1fr 1fr;}
+  .daikin-section{grid-template-columns:1fr;gap:40px;padding:60px 20px;}
+  .cert-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+}
+@media(max-width:600px){
+  .values-grid{grid-template-columns:1fr;} .cert-grid{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:1fr 1fr;} .footer-grid{grid-template-columns:1fr;}
+  .page-hero{padding:120px 20px 60px;}
+}
+</style>
+</head>
+<body>
+<div class="c-dot" id="cdot"></div>
+<div class="c-ring" id="cring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo">AMRITH <span>HVAC</span> SYSTEMS</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="projects.html">Projects</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="mobile-nav-cta">Get Quote</a>
+</div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">Amrith HVAC <span>Systems</span></a>
+  <div class="nav-links">
+    <a href="about.html" class="active">About</a>
+    <div class="nav-dropdown">
+      <a href="services.html">Services <svg class="dd-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></a>
+      <div class="dropdown-menu">
+        <a href="services.html">Air Conditioning</a>
+        <a href="services.html">VRF / VRV Systems</a>
+        <a href="services.html">Ventilation</a>
+        <a href="services.html">Indoor Air Quality</a>
+        <a href="services.html">MEP Services</a>
+        <a href="services.html">AMC &amp; Maintenance</a>
+      </div>
+    </div>
+    <a href="projects.html">Projects</a>
+    <a href="index.html#clients">Clients</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <a href="contact.html" class="nav-cta">Get Quote</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <canvas class="page-hero-canvas" id="heroCanvas"></canvas>
+  <div class="page-hero-eyebrow">Who we are</div>
+  <h1>ABOUT <span>AMRITH</span><br>HVAC SYSTEMS.</h1>
+  <p class="page-hero-sub">Pune's most trusted HVAC engineers — delivering precision, quality and innovation since 2004. Authorized Daikin VRV partner with 400+ projects completed.</p>
+</div>
+
+<!-- STORY + TIMELINE -->
+<section class="section section-white">
+  <div class="story-grid">
+    <div class="story-text reveal">
+      <div class="eyebrow">Our story</div>
+      <h2 class="sec-h2">TWO DECADES<br>OF EXCELLENCE.</h2>
+      <p>Founded in 2004, Amrith HVAC System is one of the leading HVAC engineers and contractors based in Pune. We specialize in low-side HVAC works and have built a strong reputation for delivering quality-driven solutions.</p>
+      <p>From our humble beginnings to becoming an authorized Daikin VRV partner, our journey has been defined by a relentless focus on meeting project timelines, exceeding client expectations, and building lasting relationships.</p>
+      <p>Today, with over 8000 HP of VRF installations across Maharashtra and a dedicated team of 75+ skilled professionals, we handle projects of any scale — from luxury bungalows to 5-star hotels and large IT parks.</p>
+
+      <!-- Timeline -->
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2004</div>
+          <div class="tl-title">Founded in Pune</div>
+          <div class="tl-desc">Started with a vision to deliver affordable, quality HVAC solutions to commercial and residential clients.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2008</div>
+          <div class="tl-title">First 5-Star Hotel Project</div>
+          <div class="tl-desc">Completed HVAC for a premium hospitality project — establishing our reputation in luxury installations.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2013</div>
+          <div class="tl-title">Daikin Authorized Partner</div>
+          <div class="tl-desc">Became an authorized Daikin VRV partner — unlocking access to world-class VRF technology for our clients.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2018</div>
+          <div class="tl-title">100+ Projects Milestone</div>
+          <div class="tl-desc">Surpassed 100 completed projects across hospitality, IT, healthcare and residential sectors.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2024</div>
+          <div class="tl-title">400+ Projects, 8000+ HP</div>
+          <div class="tl-desc">Crossed 400 projects and 8000 HP of VRF installed across Maharashtra with a team of 75+ engineers.</div>
+        </div>
+      </div>
+    </div>
+    <div class="story-visual reveal d2">
+      <div class="story-img-wrap">
+        <img src="https://amrithenterprises.com/assets/img/data/about.jpg" alt="Amrith HVAC Systems Team" loading="lazy">
+      </div>
+      <div class="story-float">
+        <div class="story-float-num">21+</div>
+        <div class="story-float-label">Years strong</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section section-dark">
+  <div class="stats-row reveal">
+    <div class="stat-box"><div class="stat-n counter-num" data-target="400" data-suffix="+">0+</div><div class="stat-l">Projects completed</div></div>
+    <div class="stat-box"><div class="stat-n counter-num" data-target="75" data-suffix="+">0+</div><div class="stat-l">Skilled professionals</div></div>
+    <div class="stat-box"><div class="stat-n">8K<sup>+</sup></div><div class="stat-l">HP VRF installed</div></div>
+    <div class="stat-box"><div class="stat-n counter-num" data-target="21" data-suffix="+">0+</div><div class="stat-l">Years experience</div></div>
+  </div>
+</section>
+
+<!-- MISSION VISION -->
+<section class="section section-alt">
+  <div style="text-align:center;margin-bottom:52px;">
+    <div class="eyebrow reveal" style="justify-content:center;">Our foundation</div>
+    <h2 class="sec-h2 reveal d1" style="text-align:center;">WHAT DRIVES US<br>EVERY DAY.</h2>
+  </div>
+  <div class="mv-grid">
+    <div class="mv-card reveal">
+      <div class="mv-icon"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <div class="mv-title">Our Vision</div>
+      <div class="mv-desc">To be a trusted leader in delivering innovative, sustainable and customer-centric HVAC solutions, setting benchmarks in quality and energy efficiency across India.</div>
+    </div>
+    <div class="mv-card reveal d1">
+      <div class="mv-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <div class="mv-title">Our Mission</div>
+      <div class="mv-desc">To deliver energy-efficient HVAC solutions with innovation, reliability and customer satisfaction at the core — ensuring every client gets the best system for their needs.</div>
+    </div>
+    <div class="mv-card reveal d2">
+      <div class="mv-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <div class="mv-title">Our Values</div>
+      <div class="mv-desc">Integrity, quality, timely delivery and client-first thinking. These aren't just words — they are the principles guiding every project since 2004.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section section-white">
+  <div class="eyebrow reveal">Why choose us</div>
+  <h2 class="sec-h2 reveal d1">BUILT ON THESE<br>PRINCIPLES.</h2>
+  <div class="values-grid">
+    <div class="val-card reveal"><div class="val-num">01</div><div class="val-text"><h4>Affordable Quality</h4><p>Best-in-class HVAC at competitive prices — no compromise on performance or reliability.</p></div></div>
+    <div class="val-card reveal d1"><div class="val-num">02</div><div class="val-text"><h4>On-Time Delivery</h4><p>Meticulous planning and precise execution — every project delivered on schedule.</p></div></div>
+    <div class="val-card reveal d2"><div class="val-num">03</div><div class="val-text"><h4>Customer First</h4><p>Personalized solutions and transparent communication — long-term partnerships built on trust.</p></div></div>
+    <div class="val-card reveal"><div class="val-num">04</div><div class="val-text"><h4>In-House Duct Fab</h4><p>Our own fabrication facility ensures faster timelines and superior quality control.</p></div></div>
+    <div class="val-card reveal d1"><div class="val-num">05</div><div class="val-text"><h4>75+ Expert Team</h4><p>Skilled engineers and technicians with deep HVAC expertise across all system types.</p></div></div>
+    <div class="val-card reveal d2"><div class="val-num">06</div><div class="val-text"><h4>Daikin Certified</h4><p>Authorized Daikin VRV partner — access to premium technology, training and support.</p></div></div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section section-alt">
+  <div class="eyebrow reveal">Credentials &amp; certifications</div>
+  <h2 class="sec-h2 reveal d1">CERTIFIED &amp;<br>RECOGNIZED.</h2>
+  <div class="cert-grid">
+    <div class="cert-card reveal">
+      <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="cert-name">Daikin VRV Partner</div>
+      <div class="cert-desc">Authorized Daikin VRV partner — full lineup access, factory training and warranty support.</div>
+    </div>
+    <div class="cert-card reveal d1">
+      <div class="cert-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+      <div class="cert-name">ISO Standards</div>
+      <div class="cert-desc">Operations aligned with ISO quality management standards for consistent project delivery.</div>
+    </div>
+    <div class="cert-card reveal d2">
+      <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+      <div class="cert-name">ASHRAE Member</div>
+      <div class="cert-desc">Following ASHRAE standards for HVAC design — energy efficiency and indoor air quality benchmarks.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DAIKIN PARTNERSHIP -->
+<div class="daikin-section">
+  <div class="reveal">
+    <div class="eyebrow" style="color:var(--aqua);">Our partnership</div>
+    <h2 class="sec-h2 sec-h2-light">AUTHORIZED<br>DAIKIN VRV<br>PARTNER.</h2>
+    <div class="daikin-badge-big">
+      <img src="https://amrithenterprises.com/assets/img/daikin-logo.jpg" alt="Daikin" style="height:36px;width:auto;object-fit:contain;flex-shrink:0;" loading="lazy">
+      <div class="daikin-badge-txt">Official <span>Daikin VRV Partner</span> — Pune &amp; Maharashtra</div>
+    </div>
+  </div>
+  <div class="reveal d2">
+    <p style="font-size:15px;color:var(--muted);line-height:1.85;font-weight:300;margin-bottom:24px;">As an authorized Daikin VRV partner, we bring global HVAC technology to your doorstep — backed by Daikin's world-class support, training and warranty.</p>
+    <div class="daikin-points">
+      <div class="daikin-point">Access to Daikin's full VRV X, IV+ and W series product lineup</div>
+      <div class="daikin-point">Factory-trained engineers for precision installation and commissioning</div>
+      <div class="daikin-point">Daikin-backed warranty and after-sales service support</div>
+      <div class="daikin-point">Latest energy-efficient inverter technology for maximum savings</div>
+      <div class="daikin-point">Smart controls and BMS integration capabilities</div>
+    </div>
+    <br>
+    <a href="contact.html" style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--aqua);text-decoration:none;border:1px solid rgba(0,200,212,0.25);padding:12px 24px;border-radius:100px;transition:all .3s;" onmouseover="this.style.background='rgba(0,200,212,0.08)'" onmouseout="this.style.background='transparent'">
+      Get a free consultation <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="foot-brand"><div class="foot-logo">Amrith <span>HVAC</span> Systems</div><p>Founded in 2004, Pune's trusted HVAC engineers. Delivering quality-driven, energy-efficient HVAC solutions with a focus on meeting project timelines.</p></div>
+    <div class="foot-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></div>
+    <div class="foot-col"><h4>Services</h4><a href="services.html">Air Conditioning</a><a href="services.html">VRF / VRV Systems</a><a href="services.html">Ventilation</a><a href="services.html">MEP Services</a><a href="services.html">AMC &amp; Maintenance</a></div>
+    <div class="foot-col"><h4>Contact Us</h4><p><strong>Phone</strong>+91 9029997526</p><p><strong>Email</strong>shreyas@amrithenterprises.com</p><p><strong>Address</strong>G 43, Akshay Complex, Sn 347, Sangamvadi, Pune — 411001</p></div>
+  </div>
+  <div class="foot-bottom"><div class="foot-cr">© 2025 Amrith HVAC Systems · All Rights Reserved</div><div class="foot-cr">Pune, Maharashtra · India</div></div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/919029997526?text=Hi%20Amrith%20HVAC%2C%20I%20would%20like%20a%20free%20quote." target="_blank"><svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
+
+<script>
+// Loader
+window.addEventListener('load',function(){setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('out');},1200);});
+
+var dot=document.getElementById('cdot'),ring=document.getElementById('cring');
+var mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+(function raf(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(raf);})();
+document.querySelectorAll('a,button,.mv-card,.val-card,.cert-card').forEach(function(el){el.addEventListener('mouseenter',function(){ring.classList.add('hovering');});el.addEventListener('mouseleave',function(){ring.classList.remove('hovering');});});
+
+/* MOBILE NAV */
+var hamburger=document.getElementById('hamburger'),mobileNav=document.getElementById('mobileNav');
+hamburger.addEventListener('click',function(){hamburger.classList.toggle('open');mobileNav.classList.toggle('open');});
+mobileNav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){hamburger.classList.remove('open');mobileNav.classList.remove('open');});});
+
+/* HERO PARTICLES */
+(function(){
+  var c=document.getElementById('heroCanvas'),ctx=c.getContext('2d'),W,H,pts=[];
+  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;}
+  resize();
+  function P(){this.reset=function(){this.x=Math.random()*W;this.y=Math.random()*H+H;this.r=Math.random()*1.8+.3;this.vy=Math.random()*.5+.15;this.vx=(Math.random()-.5)*.3;this.o=Math.random()*.3+.04;};this.reset();this.y=Math.random()*H;}
+  for(var i=0;i<60;i++)pts.push(new P());
+  function draw(){ctx.clearRect(0,0,W,H);pts.forEach(function(p){p.y-=p.vy;p.x+=p.vx;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(0,200,212,'+p.o+')';ctx.fill();if(p.y<-8)p.reset();});requestAnimationFrame(draw);}
+  draw();
+})();
+
+/* REVEAL */
+var ro=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('up');ro.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
+
+/* COUNTER */
+function animCount(el){var t=parseInt(el.getAttribute('data-target')),s=el.getAttribute('data-suffix')||'',dur=1600,start=null;(function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1),e=1-Math.pow(1-p,3);el.textContent=Math.floor(e*t)+(p>=1?s:'');if(p<1)requestAnimationFrame(step);})(0);requestAnimationFrame(function(ts){start=ts;});}
+var cntObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('.counter-num[data-target]').forEach(animCount);cntObs.unobserve(e.target);}});},{threshold:0.3});
+document.querySelectorAll('.stats-row').forEach(function(el){cntObs.observe(el);});
+</script>
+</body>
+</html>
