@@ -851,19 +851,19 @@ footer { background:#020a0b; border-top:1px solid var(--border); padding:52px 40
     </div>
     <div class="cta-form">
       <div class="form-head"><div class="form-title">Get a Free Quote</div><div class="form-sub">We will respond within 24 hours</div></div>
-      <div class="form-body">
+      <form class="form-body" id="quoteForm" onsubmit="handleSubmit(event)">
         <div class="form-row">
-          <div class="fg"><label>Full Name</label><input type="text" placeholder="Your name" /></div>
-          <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210" /></div>
+          <div class="fg"><label for="fullName">Full Name</label><input type="text" id="fullName" name="fullName" placeholder="Your name" autocomplete="name" required /></div>
+          <div class="fg"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" required /></div>
         </div>
-        <div class="fg"><label>Email Address</label><input type="email" placeholder="your@email.com" /></div>
+        <div class="fg"><label for="emailAddress">Email Address</label><input type="email" id="emailAddress" name="emailAddress" placeholder="your@email.com" autocomplete="email" required /></div>
         <div class="form-row">
-          <div class="fg"><label>Service Needed</label><select><option value="">Select...</option><option>Air Conditioning System</option><option>VRF / VRV System</option><option>Ventilation System</option><option>Indoor Air Quality</option><option>MEP Services</option><option>AC Maintenance / AMC</option><option>Other</option></select></div>
-          <div class="fg"><label>Building Type</label><select><option value="">Select...</option><option>Commercial Office</option><option>Hotel / Hospitality</option><option>Hospital / Healthcare</option><option>Residential / Bungalow</option><option>Mall / Retail</option><option>IT Park</option><option>Industrial</option></select></div>
+          <div class="fg"><label for="serviceNeeded">Service Needed</label><select id="serviceNeeded" name="serviceNeeded" required><option value="">Select...</option><option>Air Conditioning System</option><option>VRF / VRV System</option><option>Ventilation System</option><option>Indoor Air Quality</option><option>MEP Services</option><option>AC Maintenance / AMC</option><option>Other</option></select></div>
+          <div class="fg"><label for="buildingType">Building Type</label><select id="buildingType" name="buildingType" required><option value="">Select...</option><option>Commercial Office</option><option>Hotel / Hospitality</option><option>Hospital / Healthcare</option><option>Residential / Bungalow</option><option>Mall / Retail</option><option>IT Park</option><option>Industrial</option></select></div>
         </div>
-        <div class="fg"><label>Message / Requirements</label><textarea placeholder="Tell us about your project — location, area, timeline..."></textarea></div>
-        <button class="form-submit" onclick="handleSubmit(this)"><span>Send Enquiry</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
-      </div>
+        <div class="fg"><label for="message">Message / Requirements</label><textarea id="message" name="message" placeholder="Tell us about your project — location, area, timeline..." required></textarea></div>
+        <button type="submit" class="form-submit"><span>Send Enquiry</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </form>
     </div>
   </div>
 </section>
@@ -1140,7 +1140,24 @@ var f=document.querySelector('.svc-item'); if(f) f.classList.add('open');
 })();
 
 /* FORM SUBMIT */
-function handleSubmit(btn){ var s=btn.querySelector('span'); s.textContent='Sending...'; btn.disabled=true; setTimeout(function(){ s.textContent='✓ Sent! We will call you soon.'; btn.style.background='#25D366'; setTimeout(function(){ s.textContent='Send Enquiry'; btn.disabled=false; btn.style.background=''; },4000); },1500); }
+function handleSubmit(event){
+  event.preventDefault();
+  var form = event.target;
+  var btn = form.querySelector('.form-submit');
+  var s = btn.querySelector('span');
+  s.textContent='Sending...';
+  btn.disabled=true;
+  setTimeout(function(){
+    s.textContent='✓ Sent! We will call you soon.';
+    btn.style.background='#25D366';
+    setTimeout(function(){
+      s.textContent='Send Enquiry';
+      btn.disabled=false;
+      btn.style.background='';
+      form.reset();
+    },4000);
+  },1500);
+}
 </script>
 </body>
 </html>
